@@ -32,8 +32,8 @@ interface KineticHeadlineProps {
 }
 
 /**
- * Editorial masked word-by-word kinetic reveal that optionally applies a
- * refined highlight style to a chosen phrase without changing copy.
+ * High-contrast editorial display headline rendered immediately visible without
+ * scroll-reveal opacity traps, with optional static accent phrase styling.
  */
 export function KineticHeadline({
   text,
@@ -42,65 +42,23 @@ export function KineticHeadline({
   as = 'h2',
   variant = 'light-bg',
   className = '',
-  immediate = false,
 }: KineticHeadlineProps) {
-  const shimmerClass =
+  const accentClass =
     highlightClassName ??
-    (variant === 'dark-bg' ? 'text-shimmer-light italic' : 'text-shimmer-petrol italic');
+    (variant === 'dark-bg' ? 'text-[#9EC6E8] italic' : 'text-[#2E7AA3] italic');
 
   const highlightIdx = highlight ? text.indexOf(highlight) : -1;
-  const segments: Array<{ content: string; isHighlight: boolean }> =
-    highlight && highlightIdx !== -1
-      ? [
-          { content: text.slice(0, highlightIdx), isHighlight: false },
-          { content: highlight, isHighlight: true },
-          { content: text.slice(highlightIdx + highlight.length), isHighlight: false },
-        ].filter((seg) => seg.content.length > 0)
-      : [{ content: text, isHighlight: false }];
 
-  let wordCounter = 0;
-
-  const content = segments.map((segment, segIdx) => {
-    const words = segment.content.trim().split(/\s+/);
-    const hasLeadingSpace = segment.content.startsWith(' ');
-    const hasTrailingSpace = segment.content.endsWith(' ');
-
-    return (
-      <span key={segIdx}>
-        {hasLeadingSpace ? ' ' : ''}
-        {words.map((word, wIdx) => {
-          const currentIndex = wordCounter++;
-          const delay = Math.min(currentIndex * 0.032, 0.45);
-          return (
-            <span
-              key={`${segIdx}-${wIdx}`}
-              className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]"
-            >
-              <motion.span
-                initial={{ y: '105%', opacity: 0 }}
-                {...(immediate
-                  ? { animate: { y: '0%', opacity: 1 } }
-                  : {
-                      whileInView: { y: '0%', opacity: 1 },
-                      viewport: { once: true, amount: 0.2 },
-                    })}
-                transition={{
-                  duration: 0.52,
-                  delay,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className={`inline-block ${segment.isHighlight ? shimmerClass : ''}`}
-              >
-                {word}
-              </motion.span>
-              {wIdx < words.length - 1 ? '\u00A0' : ''}
-            </span>
-          );
-        })}
-        {hasTrailingSpace ? ' ' : ''}
-      </span>
+  const content =
+    highlight && highlightIdx !== -1 ? (
+      <>
+        {text.slice(0, highlightIdx)}
+        <span className={accentClass}>{highlight}</span>
+        {text.slice(highlightIdx + highlight.length)}
+      </>
+    ) : (
+      text
     );
-  });
 
   if (as === 'h1') {
     return <h1 className={className}>{content}</h1>;
@@ -155,10 +113,10 @@ export function SpotlightCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.48, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -4 }}
       className={`group relative overflow-hidden ${className}`}
     >
@@ -300,10 +258,10 @@ export function EditorialImageFrame({
   return (
     <motion.div
       ref={frameRef}
-      initial={{ opacity: 0, scale: 0.97, y: 16 }}
+      initial={{ opacity: 0, scale: 0.98, y: 14 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`group relative overflow-hidden rounded-xl border shadow-md ${borderStyle} ${className}`}
     >
       {!imgError ? (

@@ -85,15 +85,9 @@ export function FirstStepSection() {
             className="font-serif text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.14] font-medium text-[#0D303A] text-balance"
           />
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 font-serif italic text-[22px] sm:text-[26px] text-shimmer-petrol leading-snug"
-          >
+          <p className="mt-3 font-serif italic text-[22px] sm:text-[26px] text-[#2E7AA3] leading-snug">
             Pode ser simplesmente compreender melhor o seu caso.
-          </motion.p>
+          </p>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
