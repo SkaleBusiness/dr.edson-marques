@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Edson Marques | Reprodução Humana",
+  "description": "Atendimento médico especializado em Reprodução Humana, Fertilização in Vitro (FIV), congelamento de óvulos e investigação da infertilidade em Rio Verde, Goiás.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

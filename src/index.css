@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --color-deep-teal: #0D303A;
+  --color-petrol: #194C65;
+  --color-sky-mist: #9EC6E8;
+  --color-gold-sand: #D0C5A7;
+  --color-linen-beige: #EAE5DB;
+  --color-warm-ivory: #FAF7F2;
+  --color-surface-mist: #EDF4FA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0D303A;
+    background-color: #FAF7F2;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Precision futuristic keyframes — compositor-friendly */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+@keyframes sheen-glide {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.text-shimmer-petrol {
+  background-image: linear-gradient(
+    110deg,
+    #0D303A 0%,
+    #194C65 32%,
+    #4E89B4 50%,
+    #194C65 68%,
+    #0D303A 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 7s ease-in-out infinite;
+}
+
+.text-shimmer-light {
+  background-image: linear-gradient(
+    110deg,
+    #FAF7F2 0%,
+    #9EC6E8 36%,
+    #FFFFFF 50%,
+    #D0C5A7 68%,
+    #FAF7F2 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 7.5s ease-in-out infinite;
+}
+
+.bg-precision-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(25, 76, 101, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 76, 101, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-precision-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(158, 198, 232, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(158, 198, 232, 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.animate-orbit-slow {
+  animation: orbit-cw 56s linear infinite;
+  transform-origin: center;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-ccw 44s linear infinite;
+  transform-origin: center;
+}
+
+.animate-ambient-float {
+  animation: ambient-float 9s ease-in-out infinite;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: sheen-glide 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer-petrol,
+  .text-shimmer-light,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-ambient-float {
+    animation: none;
+  }
+
+  .text-shimmer-petrol {
+    background-image: none;
+    color: #194C65;
+  }
+
+  .text-shimmer-light {
+    background-image: none;
+    color: #FAF7F2;
+  }
+
+  .btn-sheen:hover::after {
+    animation: none;
+  }
+}
